@@ -9,8 +9,8 @@
 name: Build OpenWrt
 
 on: 
+  workflow_dispatch:
   repository_dispatch:
-
 env:
   REPO_TOKEN: ${{ secrets.TOKEN_KIDDIN9 }}
   PPPOE_USERNAME: ${{ secrets.PPPOE_USERNAME }}
@@ -31,7 +31,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        target: ["${{ github.event.client_payload.target }}"]
+        target: ["${{ github.event.client_payload.target || 'rockchip_armv8' }}"]
         
     steps:
     - name: Checkout
