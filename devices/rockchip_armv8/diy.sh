@@ -54,3 +54,4 @@ CONFIG_POWER_SUPPLY=y
 CONFIG_THERMAL=y
 " >>target/linux/rockchip/armv8/config-6.12
 git_clone_path openwrt-25.12 https://github.com/immortalwrt/immortalwrt package/kernel/aic8800
+rm -f target/linux/rockchip/patches-6.12/711-arm64-dts-rockchip-rk3568-Add-xpcs-support.patch
