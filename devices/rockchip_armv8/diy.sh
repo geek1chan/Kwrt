@@ -9,6 +9,9 @@ rm -rf package/boot target/linux/rockchip
 
 git_clone_path master https://github.com/coolsnowwolf/lede target/linux/rockchip package/boot
 
+rm -f target/linux/rockchip/patches-6.12/711-arm64-dts-rockchip-rk3568-Add-xpcs-support.patch
+sed -i 's|PKG_BUILD_DEPENDS:=golang/host|PKG_BUILD_DEPENDS:=golang1.27/host|' feeds/kiddin9/xray-core/Makefile
+
 git_clone_path main https://github.com/SlAlot/ImmortalWrt_Photonicat1 package/luci-app-swrt-power package/swrt-pcat-manager  package/wlmb-server  package/luci-app-wlmbstart
 
 wget -N https://github.com/istoreos/istoreos/raw/refs/heads/istoreos-23.05/target/linux/rockchip/patches-5.15/305-r2s-pwm-fan.patch -P target/linux/rockchip/patches-6.12/
@@ -18,6 +21,8 @@ wget -N https://github.com/coolsnowwolf/lede/raw/refs/heads/master/target/linux/
 wget -N https://github.com/coolsnowwolf/lede/raw/refs/heads/master/target/linux/generic/backport-6.12/180-v6.14-compiler.h-add-const_true.patch -P target/linux/generic/backport-6.12/
 
 wget -O target/linux/rockchip/files/arch/arm64/boot/dts/rockchip/rk3568-photonicat.dts https://github.com/SlAlot/ImmortalWrt_Photonicat1/raw/refs/heads/main/tests/fixtures/photonicat-before.dts
+
+sed -i '/gmac0_xpcsclk/d' target/linux/rockchip/files/arch/arm64/boot/dts/rockchip/rk3568-photonicat.dts
 
 wget -N https://github.com/SlAlot/ImmortalWrt_Photonicat1/raw/refs/heads/main/patches/rockchip/950-swrt-photonicat-keep-aux-power.patch -P target/linux/rockchip/patches-6.12/
 
