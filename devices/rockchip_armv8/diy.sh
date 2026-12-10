@@ -11,6 +11,7 @@ git_clone_path master https://github.com/coolsnowwolf/lede target/linux/rockchip
 
 rm -f target/linux/rockchip/patches-6.12/711-arm64-dts-rockchip-rk3568-Add-xpcs-support.patch
 sed -i 's|PKG_BUILD_DEPENDS:=golang/host|PKG_BUILD_DEPENDS:=golang1.27/host|' feeds/kiddin9/xray-core/Makefile
+rm -f feeds/kiddin9/luci-app-adguardhome/patches/00_makefile.patch
 
 git_clone_path main https://github.com/SlAlot/ImmortalWrt_Photonicat1 package/luci-app-swrt-power package/swrt-pcat-manager  package/wlmb-server  package/luci-app-wlmbstart
 
